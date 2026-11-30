@@ -45,11 +45,10 @@ A place where you can:
 
 *Add the technologies used to build Brainly here.*
 
-- **Frontend:** 
-- **Backend:** 
-- **Database:** 
-- **Authentication:** 
-- **Deployment:** 
+- **Frontend:** react.js
+- **Backend:** node.js, express.js
+- **Database:** mongodb
+- **Authentication:** jwt 
 
 ## 📸 Screenshots
 
