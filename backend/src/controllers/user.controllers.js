@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
-import User from "../models/userModels.js";
+import User from "../models/user.models.js";
 
 export const userRegister = async (req, res) => {
   try {

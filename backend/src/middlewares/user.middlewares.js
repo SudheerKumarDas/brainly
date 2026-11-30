@@ -8,13 +8,14 @@ const authMiddleware = async (req,res,next)=>{
                 message:"Please log in first"
             })
         }
-        const decodedData = jwt.verify(token,process.env.JWT_TOKEN);
+        const decodedData = jwt.verify(token,process.env.JWT_SECRET);
+        console.log(decodedData);
         if(!decodedData){
             return res.status(401).json({
                 message:"please log in first"
             })
         }
-        const userId = decoded.data.userId;
+        const userId = decodedData.userId;
         req.userId = userId;
         next();
     } catch (error) {
