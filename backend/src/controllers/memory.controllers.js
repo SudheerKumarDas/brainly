@@ -10,7 +10,7 @@ export const createMemory = async (req,res) => {
             })
         }
         const existingMemory = await Memory.findOne({url,title,userId})
-        if(!existingMemory){
+        if(existingMemory){
             return res.status(409).json({
                 message:"Memory already exists"
             })
