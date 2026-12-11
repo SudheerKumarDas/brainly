@@ -1,13 +1,15 @@
+import { BrowserRouter } from 'react-router-dom'
+
+import AppRoutes from './routes/AppRoutes.jsx'
+
 import './App.css'
-import Navbar from "./components/Navbar.jsx"
-import Dashboard from './pages/Dashboard.jsx'
 
 function App() {
 
   return (
-    <>
-      <Dashboard/>
-    </>
+    <BrowserRouter>
+      <AppRoutes/>
+    </BrowserRouter>
   )
 }
 
