@@ -23,7 +23,7 @@ export const userRegister = async (req, res) => {
         email:email,
         password:hashedPassword
     })
-    res.status(200).json({
+    res.status(201).json({
         message:"User created successfully"
     })
   } catch (error) {
@@ -67,7 +67,7 @@ export const userLogin = async (req,res) => {
         res.cookie("token",token,{
             httpOnly:true,
             sameSite:"strict",
-            secure:true,
+            secure: process.env.NODE_ENV === "production",
             maxAge:7*24*60*60*1000
         })
         res.status(201).json({
@@ -84,7 +84,12 @@ export const userLogin = async (req,res) => {
 export const userDetails = async (req,res) => {
     try {
         const userId = req.userId;
-        const user = await User.findById(userId);
+        const user = await User.findById(userId).select("-password");
+        if(!user){
+            return res.status(404).json({
+                message:"User not found"
+            })
+        }
         res.status(201).json({
             message:"Getting user info successfully",
             data:user
@@ -99,8 +104,11 @@ export const userDetails = async (req,res) => {
 
 export const userLogout = async (req,res) => {
     try {
-        const token = req.userId;
-        res.clearCookie("token");
+        res.clearCookie("token",{
+            httpOnly:true,
+            sameSite: "strict",
+            secure: process.env.NODE_ENV === "production"
+        });
         return res.status(201).json({
             message:"User logged out successfully"
         })
