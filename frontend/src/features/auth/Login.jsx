@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
+
 import { loginUser } from "./authService";
 
 function Login() {
@@ -137,9 +139,9 @@ function Login() {
           {/* Register Link */}
           <p className="text-center text-gray-400 text-sm mt-6">
             Don't have an account?{" "}
-            <span className="text-purple-400 cursor-pointer">
+            <Link to="/register" className="text-purple-400 cursor-pointer">
               Sign up
-            </span>
+            </Link>
           </p>
 
         </div>
