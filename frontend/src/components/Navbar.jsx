@@ -1,4 +1,20 @@
+import { useNavigate } from "react-router-dom";
+import { logoutUser } from "../features/auth/authService";
+import { useAuth } from "../features/auth/AuthContext"
+
 function Navbar() {
+  const { setUser } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      setUser(null);
+      navigate("/login", { replace: true});
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  }
   return (
     <header
       className="
@@ -12,8 +28,10 @@ function Navbar() {
         Brainly
       </h1>
 
-      <button className="text-xl hover:text-white transition-colors cursor-pointer">
-        Logout
+      <button 
+        onClick={handleLogout}
+        className="text-xl hover:text-white transition-colors cursor-pointer">
+          Logout
       </button>
     </header>
   );
