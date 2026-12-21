@@ -32,11 +32,13 @@ function DashboardLayout({ children, activeSource, onSourceChange }) {
 
       <AddMemoryModal
         isOpen={isMemoryModalOpen}
-        onClose={() => setIsMemoryModalOpen(false)}
-        onSubmit={(memoryData) => {
-          console.log("New memory:", memoryData);
+        onClose={() => {
+          setIsMemoryModalOpen(false);
+          setError("");
         }}
+        onSubmit={handleCreateMemory}
         loading={false}
+        error={error}
       />
 
     </div>
