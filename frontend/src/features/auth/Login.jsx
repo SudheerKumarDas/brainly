@@ -1,14 +1,20 @@
 
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-import { loginUser } from "./authService";
+import { getCurrentUser, loginUser } from "./authService";
+import { useAuth } from "./AuthContext";
 
 function Login() {
   const [formData, setFormData] = useState({
     email: "",
     password: ""
   });
+
+  const { setUser } = useAuth();
+
+  const navigate = useNavigate();
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -33,9 +39,13 @@ function Login() {
 
       const response = await loginUser(formData);
 
+      const userResponse = await getCurrentUser();
+
+      setUser(userResponse.data);
+
       setSuccess(response.message);
 
-      console.log("Login successful");
+      navigate("/dashboard");
 
     } catch (error) {
       setError(
@@ -139,7 +149,7 @@ function Login() {
           {/* Register Link */}
           <p className="text-center text-gray-400 text-sm mt-6">
             Don't have an account?{" "}
-            <Link to="/register" className="text-purple-400 cursor-pointer">
+            <Link to="/register" className="text-purple-400 cursor-pointer hover:text-purple-300">
               Sign up
             </Link>
           </p>

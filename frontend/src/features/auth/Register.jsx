@@ -3,6 +3,7 @@ import { useState } from "react";
 import { registerUser } from "./authService.js";
 
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
     const [formData, setFormData] = useState({
@@ -10,6 +11,8 @@ function Register() {
         email: "",
         password: ""
     });
+
+    const navigate = useNavigate();
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -41,6 +44,8 @@ function Register() {
                 email: "",
                 password: ""
             });
+
+            navigate("/login");
 
         } catch (error) {
             setError(
