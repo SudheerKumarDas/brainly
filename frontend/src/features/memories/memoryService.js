@@ -1,5 +1,5 @@
 
-import api from "../../../services/api.js";
+import api from "../../services/api.js";
 
 // Create a new memory
 export const createMemory = async (memoryData) => {

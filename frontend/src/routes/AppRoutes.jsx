@@ -1,7 +1,7 @@
 
 import { Routes, Route, Navigate } from "react-router-dom";
 
-import Dashboard from "../pages/dashboard/Dashboard";
+import Dashboard from "../pages/Dashboard.jsx";
 
 function AppRoutes() {
   return (

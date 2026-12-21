@@ -1,12 +1,14 @@
 import { useState } from "react";
 
-import DashboardLayout from "../../layouts/DashboardLayout.jsx";
+import DashboardLayout from "../components/DashboardLayout.jsx";
 
-import SearchBar from "../../features/search/components/SearchBar.jsx";
-import FilterBar from "../../features/memories/components/FilterBar.jsx";
-import MemoryGrid from "../../features/memories/components/MemoryGrid.jsx";
+import SearchBar from "../features/search/SearchBar.jsx";
+import FilterBar from "../features/memories/FilterBar.jsx";
+import MemoryGrid from "../features/memories/MemoryGrid.jsx";
 
-import { createMemory } from "../../features/memories/services/memoryService.js";
+import { createMemory } from "../features/memories/memoryService.js";
+
+import AddMemoryModal from "../features/memories/AddMemoryModal.jsx";
 
 function Dashboard() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -133,6 +135,7 @@ function Dashboard() {
     <DashboardLayout
       activeSource={activeSource}
       onSourceChange={setActiveSource}
+      onAddMemory={() => setIsMemoryModalOpen(true)}
     >
       <div className="flex flex-col gap-8">
 
@@ -169,6 +172,17 @@ function Dashboard() {
         {/* Memory Grid */}
         <MemoryGrid memories={filteredMemories} />
       </div>
+
+      <AddMemoryModal
+        isOpen={isMemoryModalOpen}
+        onClose={() => {
+          setIsMemoryModalOpen(false);
+          setError("");
+        }}
+        onSubmit={handleCreateMemory}
+        loading={false}
+        error={error}
+      />
 
     </DashboardLayout>
   );

@@ -1,13 +1,11 @@
-
-import Navbar from "../components/common/Navbar.jsx";
-import Sidebar from "../components/common/Sidebar.jsx";
-import FloatingActionButton from "../components/common/FloatingActionButton.jsx";
+import Navbar from "../components/Navbar.jsx";
+import Sidebar from "../components/Sidebar.jsx";
+import FloatingActionButton from "../components/FloatingActionButton.jsx";
 
 import { useState } from "react";
-import AddMemoryModal from "../features/memories/components/AddMemoryModal.jsx";
 
-function DashboardLayout({ children, activeSource, onSourceChange }) {
-  const [isMemoryModalOpen, setIsMemoryModalOpen] = useState(false);
+function DashboardLayout({ children, activeSource, onSourceChange, onAddMemory }) {
+
   return (
     <div className="min-h-screen bg-[#111111] text-gray-200">
 
@@ -27,20 +25,8 @@ function DashboardLayout({ children, activeSource, onSourceChange }) {
       </div>
 
       <FloatingActionButton
-        onClick={() => setIsMemoryModalOpen(true)}
+        onClick={() => onAddMemory()}
       />
-
-      <AddMemoryModal
-        isOpen={isMemoryModalOpen}
-        onClose={() => {
-          setIsMemoryModalOpen(false);
-          setError("");
-        }}
-        onSubmit={handleCreateMemory}
-        loading={false}
-        error={error}
-      />
-
     </div>
   );
 }
