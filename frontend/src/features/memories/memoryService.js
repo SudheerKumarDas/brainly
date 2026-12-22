@@ -8,7 +8,7 @@ export const createMemory = async (memoryData) => {
 };
 
 // Get all memories
-export const getMemories = async () => {
+export const getAllMemories = async () => {
   const response = await api.get("/v1/memories");
 
   return response.data;

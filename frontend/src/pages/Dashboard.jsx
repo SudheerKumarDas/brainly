@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import DashboardLayout from "../components/DashboardLayout.jsx";
 
@@ -6,7 +6,10 @@ import SearchBar from "../features/search/SearchBar.jsx";
 import FilterBar from "../features/memories/FilterBar.jsx";
 import MemoryGrid from "../features/memories/MemoryGrid.jsx";
 
-import { createMemory } from "../features/memories/memoryService.js";
+import {
+  createMemory,
+  getAllMemories,
+} from "../features/memories/memoryService.js";
 
 import AddMemoryModal from "../features/memories/AddMemoryModal.jsx";
 
@@ -18,6 +21,10 @@ function Dashboard() {
   const [isMemoryModalOpen, setIsMemoryModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [memories, setMemories] = useState([]);
+  const [fetchLoading, setFetchLoading] = useState(true);
+  const [fetchError, setFetchError] = useState("");
 
   const handleCreateMemory = async (memoryData) => {
     try {
@@ -42,69 +49,34 @@ function Dashboard() {
       setLoading(false);
     }
   };
-  // Temporary dummy data
-  const [memories] = useState([
-    {
-      _id: "1",
-      title: "React Documentation",
-      description: "Official React documentation. Useful resource for learning React hooks, components, and state management.",
-      memoryType: "social",
-      source: "Twitter",
-      tags: ["react", "javascript"],
-      isFavorite: true,
-      date: "Dec 11, 2026",
-    },
-    {
-      _id: "2",
-      title: "Next.js Complete Course",
-      description: "A comprehensive video tutorial covering Next.js App Router, layouts, routing, and server components.",
-      memoryType: "video",
-      source: "Youtube",
-      tags: ["nextjs", "webdev"],
-      isFavorite: false,
-      date: "Dec 10, 2026",
-    },
-    {
-      _id: "3",
-      title: "System Design Notes",
-      description: "Important notes about scalability, load balancing, caching, databases, and distributed systems.",
-      memoryType: "note",
-      source: "Google",
-      tags: ["system-design", "backend"],
-      isFavorite: true,
-      date: "Dec 09, 2026",
-    },
-    {
-      _id: "4",
-      title: "MongoDB Documentation",
-      description: "Documentation for MongoDB queries, aggregation pipelines, indexing, and schema design.",
-      memoryType: "social",
-      source: "Twitter",
-      tags: ["mongodb", "database"],
-      isFavorite: false,
-      date: "Dec 08, 2026",
-    },
-    {
-      _id: "5",
-      title: "JavaScript Mastery",
-      description: "A useful collection of JavaScript concepts and examples for improving programming skills.",
-      memoryType: "document",
-      source: "Google",
-      tags: ["javascript", "programming"],
-      isFavorite: false,
-      date: "Dec 07, 2026",
-    },
-    {
-      _id: "6",
-      title: "Laptop Accessories",
-      description: "Useful accessories and products to check out later.",
-      memoryType: "note",
-      source: "Amazon",
-      tags: ["gadgets", "shopping"],
-      isFavorite: true,
-      date: "Dec 06, 2026",
-    },
-  ]);
+
+  const fetchMemories = async () => {
+    try {
+      setFetchLoading(true);
+      setFetchError("");
+
+      const response = await getAllMemories();
+
+      console.log("Memories API Response:", response);
+
+      setMemories(response.data || []);
+
+    } catch (error) {
+      console.error("Failed to fetch memories:", error);
+
+      setFetchError(
+        error.response?.data?.message ||
+        "Failed to load memories."
+      );
+
+    } finally {
+      setFetchLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMemories();
+  }, []);
 
   const filteredMemories = memories.filter((memory) => {
 
@@ -170,7 +142,21 @@ function Dashboard() {
         </div>
 
         {/* Memory Grid */}
-        <MemoryGrid memories={filteredMemories} />
+        {fetchLoading ? (
+          <div className="text-center py-16 text-gray-400">
+            Loading your memories...
+          </div>
+        ) : fetchError ? (
+          <div className="text-center py-16 text-red-400">
+            {fetchError}
+          </div>
+        ) : filteredMemories.length === 0 ? (
+          <div className="text-center py-16 text-gray-400">
+            No memories found.
+          </div>
+        ) : (
+          <MemoryGrid memories={filteredMemories} />
+        )}
       </div>
 
       <AddMemoryModal
