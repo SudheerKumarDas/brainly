@@ -46,7 +46,7 @@ export const getAllMemories = async(req,res) => {
         }
         res.status(200).json({
             message:"Got all the memories",
-            count:contents.length,
+            count:memories.length,
             memories:memories
         })
     } catch (error) {
