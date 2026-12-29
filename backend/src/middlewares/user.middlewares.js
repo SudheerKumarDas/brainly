@@ -9,7 +9,6 @@ const authMiddleware = async (req,res,next)=>{
             })
         }
         const decodedData = jwt.verify(token,process.env.JWT_SECRET);
-        console.log(decodedData);
         if(!decodedData){
             return res.status(401).json({
                 message:"please log in first"
