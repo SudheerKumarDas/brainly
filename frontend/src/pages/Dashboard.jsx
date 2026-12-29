@@ -35,6 +35,8 @@ function Dashboard() {
 
       console.log("Memory created successfully:", response);
 
+      await fetchMemories();
+
       setIsMemoryModalOpen(false);
 
     } catch (error) {
@@ -166,7 +168,7 @@ function Dashboard() {
           setError("");
         }}
         onSubmit={handleCreateMemory}
-        loading={false}
+        loading={loading}
         error={error}
       />
 
