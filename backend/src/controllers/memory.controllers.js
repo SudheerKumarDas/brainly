@@ -105,7 +105,7 @@ export const deleteMemory = async(req,res) => {
 
         res.status(200).json({
             message:"memory moved to trash successfully",
-            memory:memory
+            data:memory
         })
     } catch (error) {
         console.error("Error in deleting a memory :",error);

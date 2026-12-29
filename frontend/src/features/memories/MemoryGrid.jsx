@@ -1,7 +1,7 @@
 
 import MemoryCard from "./MemoryCard.jsx";
 
-function MemoryGrid({ memories }) {
+function MemoryGrid({ memories, onDelete }) {
 
   if (memories.length === 0) {
     return (
@@ -32,6 +32,7 @@ function MemoryGrid({ memories }) {
         <MemoryCard
           key={memory._id}
           memory={memory}
+          onDelete={onDelete}
         />
       ))}
     </div>

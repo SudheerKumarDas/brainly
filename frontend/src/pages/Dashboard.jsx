@@ -9,6 +9,7 @@ import MemoryGrid from "../features/memories/MemoryGrid.jsx";
 import {
   createMemory,
   getAllMemories,
+  deleteMemory
 } from "../features/memories/memoryService.js";
 
 import AddMemoryModal from "../features/memories/AddMemoryModal.jsx";
@@ -75,6 +76,23 @@ function Dashboard() {
       setFetchLoading(false);
     }
   };
+
+  const handleDeleteMemory = async (id) => {
+    try {
+      await deleteMemory(id);
+
+      // removing deleted memory from frontend state
+      setMemories((prevMemories)=>
+        prevMemories.filter((memory) => memory._id !== id)
+      );
+    } catch (error) {
+      console.error("Failed to delete memory: ",error);
+
+      setError(
+        error.response?.data?.message || "Failed to delete memory."
+      );
+    }
+  }
 
   useEffect(() => {
     fetchMemories();
@@ -157,7 +175,10 @@ function Dashboard() {
             No memories found.
           </div>
         ) : (
-          <MemoryGrid memories={filteredMemories} />
+          <MemoryGrid 
+            memories={filteredMemories}
+            onDelete={handleDeleteMemory} 
+          />
         )}
       </div>
 

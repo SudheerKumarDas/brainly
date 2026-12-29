@@ -1,5 +1,5 @@
 
-function MemoryCard({ memory }) {
+function MemoryCard({ memory, onDelete }) {
   return (
     <div
       className="
@@ -44,7 +44,7 @@ function MemoryCard({ memory }) {
       {/* Tags */}
       <div className="flex flex-wrap gap-2">
 
-        {memory.tags.map((tag) => (
+        {memory.tags?.map((tag) => (
           <span
             key={tag}
             className="
@@ -72,6 +72,19 @@ function MemoryCard({ memory }) {
           {memory.source}
         </span>
 
+        <button
+          onClick={()=> onDelete(memory._id)}
+          className="
+            text-gray-400
+            hover:text-red-400
+            transition-colors
+            cursor-pointer 
+          "
+          title="Delete memory"
+        >
+          Delete
+        </button>
+        
         <span className="text-gray-500 text-base">
           {memory.date}
         </span>
